@@ -51,3 +51,12 @@ CustomerSatisfactionPresenter >> initializePresenters [
 		label: 'Bad';
 		icon: (self iconNamed: #thumbsDown)
 ]
+
+{ #category : 'initialization' }
+CustomerSatisfactionPresenter >> initializeWindow: aWindowPresenter [
+
+	super initializeWindow: aWindowPresenter.
+	aWindowPresenter
+		title: 'Customer Satisfaction Survey';
+		initialExtent: 400 @ 100
+]

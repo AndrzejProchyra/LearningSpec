@@ -12,6 +12,14 @@ Class {
 }
 
 { #category : 'initialization' }
+CustomerSatisfactionPresenter >> connectPresenters [
+
+	buttonHappy action: [ result label: buttonHappy label ].
+	buttonNeutral action: [ result label: buttonNeutral label ].
+	buttonBad action: [ result label: buttonBad label ]
+]
+
+{ #category : 'initialization' }
 CustomerSatisfactionPresenter >> initializePresenters [
 
 	result := self newLabel.

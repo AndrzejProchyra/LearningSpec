@@ -38,8 +38,9 @@ CustomerSatisfactionPresenter >> initializePresenters [
 	result := self newLabel.
 	buttonHappy := self newButton.
 	buttonNeutral := self newButton.
-	buttonBad := self newButton result label:
-		             'Please give us your feedback.'.
+	buttonBad := self newButton.
+
+	result label: 'Please give us your feedback.'.
 	buttonHappy
 		label: 'Happy';
 		icon: (self iconNamed: #thumbsUp).

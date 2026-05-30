@@ -19,6 +19,19 @@ CustomerSatisfactionPresenter >> connectPresenters [
 	buttonBad action: [ result label: buttonBad label ]
 ]
 
+{ #category : 'layout' }
+CustomerSatisfactionPresenter >> defaultLayout [
+
+	^ SpBoxLayout newTopToBottom
+		  add: (SpBoxLayout newLeftToRight
+				   add: buttonHappy;
+				   add: buttonNeutral;
+				   add: buttonBad;
+				   yourself);
+		  add: result;
+		  yourself
+]
+
 { #category : 'initialization' }
 CustomerSatisfactionPresenter >> initializePresenters [
 

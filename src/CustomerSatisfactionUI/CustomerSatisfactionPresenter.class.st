@@ -11,6 +11,12 @@ Class {
 	#package : 'CustomerSatisfactionUI'
 }
 
+{ #category : 'examples' }
+CustomerSatisfactionPresenter class >> open [
+    <script>
+    self new open
+]
+
 { #category : 'initialization' }
 CustomerSatisfactionPresenter >> connectPresenters [
 

@@ -8,6 +8,11 @@ Class {
 	#package : 'ImdbApp'
 }
 
+{ #category : 'adding' }
+ImdbFilmListPresenter >> addFilm [
+	self shouldBeImplemented.
+]
+
 { #category : 'layout' }
 ImdbFilmListPresenter >> defaultLayout [
 

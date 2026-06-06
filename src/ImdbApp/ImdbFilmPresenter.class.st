@@ -33,6 +33,14 @@ ImdbFilmPresenter >> director [
 	^ directorText text
 ]
 
+{ #category : 'private' }
+ImdbFilmPresenter >> editable: aBoolean [
+
+	nameText editable: aBoolean.
+	directorText editable: aBoolean.
+	yearNumber editable: aBoolean
+]
+
 { #category : 'initialization' }
 ImdbFilmPresenter >> initializeDialogWindow: aDialogPresenter [
 
@@ -63,6 +71,20 @@ ImdbFilmPresenter >> initializeWindow: aWindowPresenter [
 ImdbFilmPresenter >> name [
 
 	^ nameText text
+]
+
+{ #category : 'accessing - model' }
+ImdbFilmPresenter >> setModel: aFilm [
+
+	aFilm
+		ifNil: [
+				nameText text: ''.
+				directorText text: ''.
+				yearNumber number: '' ]
+		ifNotNil: [
+				nameText text: aFilm name.
+				directorText text: aFilm director.
+				yearNumber number: aFilm year ]
 ]
 
 { #category : 'accessing' }

@@ -2,7 +2,8 @@ Class {
 	#name : 'ImdbFilmListPresenter',
 	#superclass : 'SpPresenter',
 	#instVars : [
-		'filmList'
+		'filmList',
+		'detail'
 	],
 	#category : 'ImdbApp',
 	#package : 'ImdbApp'
@@ -24,11 +25,19 @@ ImdbFilmListPresenter >> addFilm [
 	self updatePresenter
 ]
 
+{ #category : 'initialization' }
+ImdbFilmListPresenter >> connectPresenters [
+
+	filmList whenSelectionChangedDo: [ :selectedItemMode |
+		detail setModel: selectedItemMode selectedItem ]
+]
+
 { #category : 'layout' }
 ImdbFilmListPresenter >> defaultLayout [
 
 	^ SpBoxLayout newTopToBottom
 		  add: filmList;
+		  add: detail;
 		  yourself
 ]
 
@@ -44,7 +53,9 @@ ImdbFilmListPresenter >> initializePresenters [
 				             evaluated: #director);
 		            addColumn:
 			            (SpStringTableColumn title: 'Year' evaluated: #year);
-		            yourself
+		            yourself.
+	detail := self instantiate: ImdbFilmPresenter.
+	detail editable: false
 ]
 
 { #category : 'initialization' }

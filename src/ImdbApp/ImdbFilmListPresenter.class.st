@@ -10,7 +10,18 @@ Class {
 
 { #category : 'adding' }
 ImdbFilmListPresenter >> addFilm [
-	self shouldBeImplemented.
+
+	| dialog windowPresenter film |
+	dialog := ImdbFilmPresenter newApplication: self application.
+	windowPresenter := dialog openModal.
+	windowPresenter isOk ifFalse: [ ^ self ].
+
+	film := ImdbFilm new
+		        name: dialog name;
+		        director: dialog director;
+		        year: dialog year.
+	ImdbFilm addFilm: film.
+	self updatePresenter
 ]
 
 { #category : 'layout' }

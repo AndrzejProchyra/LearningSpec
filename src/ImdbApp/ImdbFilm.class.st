@@ -13,6 +13,23 @@ Class {
 	#package : 'ImdbApp'
 }
 
+{ #category : 'examples' }
+ImdbFilm class >> ET [
+
+	<sampleInstance>
+	^ self new
+		  name: 'E.T.';
+		  director: 'Steven Spielberg';
+		  year: '1982';
+		  yourself
+]
+
+{ #category : 'adding' }
+ImdbFilm class >> addET [
+
+	films add: self ET
+]
+
 { #category : 'adding' }
 ImdbFilm class >> addFilm: aFilm [
 
@@ -23,6 +40,12 @@ ImdbFilm class >> addFilm: aFilm [
 ImdbFilm class >> films [
 
 	^ films ifNil: [ films := OrderedCollection new ]
+]
+
+{ #category : 'class initialization' }
+ImdbFilm class >> reset [
+
+	films := OrderedCollection new
 ]
 
 { #category : 'accessing' }

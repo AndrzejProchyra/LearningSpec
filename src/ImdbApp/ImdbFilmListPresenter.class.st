@@ -25,6 +25,12 @@ ImdbFilmListPresenter >> addFilm [
 	self updatePresenter
 ]
 
+{ #category : 'testing - support' }
+ImdbFilmListPresenter >> clickFilmAtIndex: anIndex [
+
+	filmList clickAtIndex: anIndex
+]
+
 { #category : 'initialization' }
 ImdbFilmListPresenter >> connectPresenters [
 
@@ -39,6 +45,18 @@ ImdbFilmListPresenter >> defaultLayout [
 		  add: filmList;
 		  add: detail;
 		  yourself
+]
+
+{ #category : 'testing - support' }
+ImdbFilmListPresenter >> detail [
+
+	^ detail
+]
+
+{ #category : 'testing - support' }
+ImdbFilmListPresenter >> filmList [
+
+	^ filmList
 ]
 
 { #category : 'initialization' }

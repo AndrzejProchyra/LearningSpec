@@ -10,6 +10,12 @@ Class {
 	#package : 'ImdbApp'
 }
 
+{ #category : 'transmission' }
+ImdbFilmPresenter >> defaultInputPort [
+
+	^ self inputModelPort
+]
+
 { #category : 'layout' }
 ImdbFilmPresenter >> defaultLayout [
 
@@ -65,6 +71,12 @@ ImdbFilmPresenter >> initializeWindow: aWindowPresenter [
 	aWindowPresenter
 		title: 'Film';
 		initialExtent: 400 @ 250
+]
+
+{ #category : 'transmission' }
+ImdbFilmPresenter >> inputModelPort [
+
+	^ SpModelPort newPresenter: self
 ]
 
 { #category : 'accessing' }

@@ -25,6 +25,19 @@ ImdbFilmListPresenterTest >> tearDown [
 ]
 
 { #category : 'tests' }
+ImdbFilmListPresenterTest >> testFilmThenDetailIsBlankInitially [
+
+	| detail |
+	presenter := ImdbFilmListPresenter new.
+	presenter open.
+	detail := presenter detail.
+
+	self assert: detail name isEmpty.
+	self assert: detail director isEmpty.
+	self assert: detail year isEmpty
+]
+
+{ #category : 'tests' }
 ImdbFilmListPresenterTest >> testListIsSingleSelection [
 
 	presenter := ImdbFilmListPresenter new.
@@ -57,10 +70,9 @@ ImdbFilmListPresenterTest >> testWhenSelectingOneFilmThenDetailIsUpdated [
 	presenter := ImdbFilmListPresenter new.
 	presenter open.
 	detail := presenter detail.
-	self assert: detail name isEmpty.
-	
+
 	presenter clickFilmAtIndex: 1.
-	
+
 	self assert: detail name equals: 'E.T.'.
 	self assert: detail director equals: 'Steven Spielberg'.
 	self assert: detail year equals: '1982'.
